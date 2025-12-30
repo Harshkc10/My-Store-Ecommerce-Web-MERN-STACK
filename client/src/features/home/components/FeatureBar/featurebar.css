@@ -1,0 +1,109 @@
+:root{
+  --bg-gray: #efefef;        /* outer background */
+  --panel-white: #ffffff;    /* inner panel */
+  --text-color: #111111;     /* main text */
+  --accent: #7c4dff;         /* small accent if needed */
+}
+
+.features-outer {
+  width: 100%;
+  background: var(--bg-gray);
+  padding: 28px 0;
+  box-sizing: border-box;
+}
+
+/* The white panel inside the gray background */
+.features-inner {
+  background: var(--panel-white);
+  margin: 0 auto;
+  height: 150px;
+  max-width: 1500px; /* change to fit your layout */
+  padding: 26px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* Single feature block */
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 180px;
+  max-width: 260px;
+}
+
+/* Icon cell */
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #5a2fc4; /* subtle purple accent similar to screenshot */
+}
+
+/* SVG inside feature-icon should scale nicely */
+.feature-icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+/* Text cell */
+.feature-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+/* First line slightly bolder */
+.feat-line1 {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: 600;
+  color: var(--text-color);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* Second line below — same weight as screenshot, slightly smaller */
+.feat-line2 {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: 600;
+  color: var(--text-color);
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+/* Responsive: stack into 2 rows on narrow screens */
+@media (max-width: 900px) {
+  .features-inner {
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    padding: 20px;
+    justify-content: center;
+  }
+
+  .feature-item {
+    min-width: 45%;
+    max-width: 45%;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .feature-text { text-align: left; }
+}
+
+/* Mobile: stack single column */
+@media (max-width: 520px) {
+  .feature-item {
+    min-width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .features-inner { padding: 18px; }
+}

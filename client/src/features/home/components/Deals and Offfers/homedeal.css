@@ -1,0 +1,103 @@
+.deals-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 30px;
+  width: 100%;
+  padding: 30px 60PX;
+  box-sizing: border-box;
+}
+
+.deal-card {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 500px;
+  /* transition: transform 0.3s ease, box-shadow 0.3s ease; */
+}
+
+.deal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Overlay for better text visibility */
+.deal-overlay {
+  padding: 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.deal-subtitle {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.deal-title {
+  font-size: 50px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.deal-title span {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.deal-description {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.shop-btn {
+  background-color: #fff;
+  color: #000;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  align-self: flex-start;
+}
+
+.shop-btn:hover {
+  background-color: #f2f2f2;
+}
+
+.red-bg {
+  background-color: #c62828;
+}
+
+.purple-bg {
+  background-color: #6a1b9a;
+}
+
+@media (max-width: 900px) {
+  .deals-container {
+    flex-direction: column;
+  }
+
+  .deal-card {
+    width: 100%;
+  }
+
+  .deal-overlay {
+    text-align: center;
+    align-items: center;
+  }
+
+  .shop-btn {
+    align-self: center;
+  }
+}

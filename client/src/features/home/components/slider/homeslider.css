@@ -1,0 +1,168 @@
+/* HomeSlider.css */
+.slider-wrapper {
+  width: 100%;
+  padding: 20px 0;
+  box-sizing: border-box;
+  position: relative;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* outer clickable container */
+.slider-container {
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* arrows */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.18s ease;
+}
+.slider-arrow:hover { transform: translateY(-50%) scale(1.05); }
+.slider-arrow.left { left: 10px; }
+.slider-arrow.right { right: 10px; }
+/* simple caret using CSS */
+.slider-arrow.left::after,
+.slider-arrow.right::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #222;
+  border-right: 2px solid #222;
+  transform: rotate(225deg);
+  margin: 14px auto;
+}
+.slider-arrow.right::after { transform: rotate(45deg); }
+
+/* viewport ensures track is clipped */
+.slider-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* track slides horizontally */
+.slider-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.6s ease-in-out;
+  align-items: center;
+}
+
+/* each slide has fixed flex-basis to keep uniform sizes */
+.slide {
+  flex: 0 0 calc((100% / 4) - 12px); /* 4 images visible on wide screens */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 320px; /* force equal height to avoid big/small jumps */
+  box-sizing: border-box;
+}
+
+.slide img {
+  width: 90%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slide img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* range bar area */
+.slider-bar-wrap {
+  margin-top: 12px;
+  padding: 0 20px;
+}
+
+.slider-bar {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, grey 0%);
+  outline: none;
+}
+
+/* thumb */
+.slider-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+  cursor: pointer;
+}
+
+/* labels below range */
+.slider-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #666;
+  margin-top: 6px;
+  padding: 0 4px;
+}
+
+/* small helper text */
+.slider-mini-info {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-top: 8px;
+}
+/* Slider Header */
+.slider-header {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #4b0082;
+  letter-spacing: 0.8px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #7b2cff, #b08cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .slider-header {
+    font-size: 1.4rem;
+  }
+}
+
+/* responsive breakpoints */
+@media (max-width: 1200px) {
+  .slide { flex: 0 0 calc((100% / 3) - 12px); height: 280px; }
+}
+
+@media (max-width: 900px) {
+  .slide { flex: 0 0 calc((100% / 2) - 12px); height: 220px; }
+  .slider-arrow { width: 34px; height: 34px; }
+}
+
+@media (max-width: 600px) {
+  .slide { flex: 0 0 100%; height: 180px; }
+  .slider-arrow { display: none; } /* hide arrows on very small screens */
+}

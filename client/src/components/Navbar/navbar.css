@@ -1,0 +1,234 @@
+/* navbar.css - Elegant, simple & responsive navbar */
+
+/* variables */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+:root {
+  --nav-height: 74px;
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --radius: 12px;
+  --shadow: 0 8px 22px rgba(16,24,40,0.06);
+}
+
+/* basic navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,250,250,0.9));
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  border-bottom: 1px solid rgba(15,23,42,0.03);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.navbar__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 12px;
+}
+
+/* logo */
+.navbar_logo {
+  font-weight: 1100;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  color: #111827;
+  user-select: none;
+}
+
+/* right side group */
+.navbar_right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* icon buttons */
+.icon_btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 140ms ease, transform 120ms ease, background 120ms ease;
+}
+
+.icon_btn:hover {
+  color: #111827;
+  transform: translateY(-2px);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+/* hide mobile menu on desktop */
+.mobile_menu {
+  display: none;
+}
+
+/* SEARCH: container and transitions */
+.search_container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* search icon button separate style */
+.search_icon {
+  margin-right: 6px;
+}
+
+/* the expanding search form (hidden by default) */
+.search_form {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;                 /* closed state */
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition:
+    width 260ms cubic-bezier(.2,.9,.2,1),
+    opacity 220ms ease,
+    transform 220ms ease;
+  display: flex;
+  align-items: center;
+  z-index: 120;             /* sit above page content */
+  max-width: calc(100vw - 120px); /* never bigger than viewport minus some spacing on desktop */
+  min-width: 0;             /* important to allow children to shrink */
+  box-shadow: none;
+}
+
+/* visible state */
+.search_container.open .search_form {
+  width: clamp(220px, 36vw, 420px);    /* fluid: at least 220px, ideal 36% of viewport, at most 420px */
+  opacity: 1;
+  pointer-events: auto;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+}
+
+/* input */
+.search_form input[type="text"] {
+  height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(255,255,255,0.95);
+  font-size: 14px;
+  width: 100%;                /* fill available space */
+  min-width: 0;               /* allow shrinking inside flex */
+  margin-right: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;    /* visual safety */
+}
+
+/* submit button inside the expanded panel */
+.search_submit {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 6px 14px rgba(37,99,235,0.12);
+}
+
+/* focus styling */
+.search_form input:focus,
+.icon_btn:focus {
+  outline: 3px solid rgba(37, 99, 235, 0.12);
+  outline-offset: 2px;
+}
+
+/* responsive tweaks */
+@media (max-width: 900px) {
+  .search_container.open .search_form {
+    width: clamp(200px, 46vw, 340px);
+  }
+}
+
+@media (max-width: 600px) {
+  .search_form {
+    position: fixed;               /* fixed to viewport for stability when resizing */
+    top: calc(var(--nav-height, 64px) + 8px);
+    right: 8px;
+    left: 8px;
+    transform: none;
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 12px;
+    transition: opacity 180ms ease, transform 180ms ease, width 200ms ease;
+    box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+  }
+
+  /* collapse search to full width under the nav on mobile */
+  .search_form {
+    top: calc(100% + 8px);
+    right: 8px;
+    transform: none;
+    width: 0;
+  }
+
+ .search_container.open .search_form {
+    width: calc(100% - 16px);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .search_form input[type="text"] {
+    width: calc(100% - 100px);
+    height: 46px;
+    margin-right: 8px;
+  }
+
+  /* show the mobile menu icon and hide one icon if necessary */
+  .mobile_menu {
+    display: inline-flex;
+  }
+
+  /* slightly smaller logo on small phones */
+  .navbar_logo {
+    font-size: 15px;
+  }
+}
+
+/* very small screens */
+@media (max-width: 380px) {
+  .search_container.open .search_form {
+    width: calc(100vw - 32px);
+    left: 16px;
+    right: 16px;
+  }
+
+  .icon_btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+.navbar--hidden {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.navbar__inner {
+  position: relative;
+  z-index: 10;
+}
